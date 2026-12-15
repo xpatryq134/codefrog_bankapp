@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'codefrog_bankapp'
 author 'xpatryq134'
-version '1.2.0'
+version '1.2.1'
 description 'Phone bank app for lation_banking (lb-phone, sd-phone, 17mov_Phone, yseries), themed by lation_ui'
 
 -- don't add the framework/phone/lation_banking/lation_ui here, restarting them would stop this resource
@@ -18,13 +18,20 @@ shared_scripts {
 }
 
 client_scripts {
-    'bridge/*/client.lua',
+    'bridge/lb-phone/client.lua',
+    'bridge/sd-phone/client.lua',
+    'bridge/17mov_Phone/client.lua',
+    'bridge/yseries/client.lua',
     'client/main.lua',
 }
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'bridge/*/server.lua',
+    'bridge/framework/server.lua',
+    'bridge/lb-phone/server.lua',
+    'bridge/sd-phone/server.lua',
+    'bridge/17mov_Phone/server.lua',
+    'bridge/yseries/server.lua',
     'server/bank.lua',
     'server/store.lua',
     'server/api.lua',
