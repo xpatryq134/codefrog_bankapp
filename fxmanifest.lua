@@ -4,11 +4,11 @@ lua54 'yes'
 
 name 'codefrog_bankapp'
 author 'xpatryq134'
-version '1.0.0'
+version '1.1.0'
 description 'Phone bank app for lation_banking (lb-phone, sd-phone, 17mov_Phone, yseries), themed by lation_ui'
 
--- don't add the phone/lation_banking/lation_ui here, restarting them would stop this resource
-dependencies { 'ox_lib', 'oxmysql', 'es_extended' }
+-- don't add the framework/phone/lation_banking/lation_ui here, restarting them would stop this resource
+dependencies { 'ox_lib', 'oxmysql' }
 
 shared_scripts {
     '@ox_lib/init.lua',

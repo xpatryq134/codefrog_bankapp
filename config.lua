@@ -2,6 +2,8 @@ Config = {}
 
 Config.Locale = 'en' -- 'en' / 'pl' (locales/*.json)
 
+Config.Framework = 'auto' -- 'auto', 'esx', 'qb', 'qbox'
+
 Config.Phone = 'auto' -- 'auto' or phone resource name, supported: 'lb-phone', 'sd-phone', '17mov_Phone', 'yseries'
 
 --[[ App ]]--

@@ -88,8 +88,8 @@ end
 
 --- the same character must still be there after a wait
 local function stillHere(ctx)
-    local x = ESX.GetPlayerFromId(ctx.src)
-    return x ~= nil and x.identifier == ctx.identifier
+    local p = Fw.Player(ctx.src)
+    return p ~= nil and p.identifier == ctx.identifier
 end
 
 -- ------------------------------------------------------------------ handlers: Read only looks, Write changes something
@@ -113,7 +113,7 @@ local function billing(ctx, accounts)
         if account.type == 'society' and account.role == 'boss' then add(account.id, account.name) end
     end
     if rules.employees then
-        local job = ctx.x.getJob and ctx.x.getJob() or ctx.x.job
+        local job = ctx.x.job
         if job and job.name then add(job.name, job.label or job.name) end
     end
     return out
@@ -300,8 +300,8 @@ function Read.nearby(ctx)
     for _, id in ipairs(GetPlayers()) do
         id = tonumber(id)
         if Bank.Near(ctx.src, id) then
-            local x = ESX.GetPlayerFromId(id)
-            if x then out[#out + 1] = { id = id, name = NameOf(x) } end
+            local p = Fw.Player(id)
+            if p then out[#out + 1] = { id = id, name = NameOf(p) } end
         end
     end
     return { ok = true, people = out }
@@ -690,8 +690,8 @@ lib.callback.register('codefrog_bankapp:api', function(src, name, data)
     if not write and not read then return fail('invalid') end
     if not Allow(src, write and 'writes' or 'reads') then return fail('rate') end
     data = type(data) == 'table' and data or {}
-    local x = ESX.GetPlayerFromId(src)
-    if not x then return fail('no_access') end
+    local x = Fw.Player(src)
+    if not x or not x.identifier then return fail('no_access') end
     if not hasPhone(src) then return fail('phone') end
     local settings = Bank.Settings()
     if not settings then return fail('bank_off') end

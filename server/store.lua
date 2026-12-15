@@ -83,7 +83,4 @@ end
 function IsBusy(identifier) return busy[identifier] == true end
 
 AddEventHandler('playerDropped', function() buckets[source] = nil end)
-AddEventHandler('esx:playerDropped', function(src)
-    local x = ESX.GetPlayerFromId(src)
-    if x then prefs[x.identifier] = nil end
-end)
+Fw.OnUnload(function(identifier) prefs[identifier] = nil end)

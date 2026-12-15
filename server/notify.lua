@@ -37,21 +37,20 @@ end
 
 --- online players who should hear about an account: { [src] = identifier }, type, name
 local function audience(accountId)
-    local x = ESX.GetPlayerFromIdentifier(accountId)
+    local x = Fw.ByIdentifier(accountId)
     if x then return { [x.source] = accountId }, 'personal' end
     local account = Bank.call('GetAccount', accountId)
     if type(account) ~= 'table' or account.type == 'personal' then return {}, 'personal' end -- nobody online
     local out = {}
     local function add(identifier)
-        local p = identifier and ESX.GetPlayerFromIdentifier(identifier)
+        local p = Fw.ByIdentifier(identifier)
         if p then out[p.source] = identifier end
     end
     add(account.owner)
     for _, m in ipairs(type(account.members) == 'table' and account.members or {}) do add(m.identifier) end
     if account.type == 'society' then
-        for _, p in pairs(ESX.GetExtendedPlayers('job', accountId) or {}) do
-            local job = p.getJob and p.getJob() or p.job
-            if job and job.grade_name == 'boss' then out[p.source] = p.identifier end
+        for _, p in ipairs(Fw.JobPlayers(accountId)) do
+            if p.job.isboss then out[p.source] = p.identifier end
         end
     end
     return out, account.type, account.name

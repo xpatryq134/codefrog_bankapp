@@ -1,6 +1,6 @@
 # codefrog_bankapp
 
-Phone bank app for **[lation_banking](https://lationscripts.com)**, works with **lb-phone**, **sd-phone**, **17mov_Phone** and **Y Series**.
+Phone bank app for **[lation_banking](https://lationscripts.com)**, works with **lb-phone**, **sd-phone**, **17mov_Phone** and **Y Series** on **ESX**, **QBCore** and **Qbox**.
 The look follows your **lation_ui** theme live and the phone's light / dark mode.
 
 ![Overview and insights](docs/overview.jpg)
@@ -16,6 +16,16 @@ The look follows your **lation_ui** theme live and the phone's light / dark mode
 | [Y Series](https://www.teamsgg.dev/docs/paid-scripts/phone/custom-apps) | `yseries` | - | ❌ (type the number) | ✅ | ✅ |
 
 The phone is detected automatically (`Config.Phone = 'auto'`). You can also set it by resource name.
+
+## Supported frameworks
+
+| Framework | Resource | Account id |
+|---|---|---|
+| ESX | `es_extended` | identifier |
+| QBCore | `qb-core` | citizenid |
+| Qbox | `qbx_core` | citizenid |
+
+Detected automatically (`Config.Framework = 'auto'`), same as lation_banking. Framework code is only in `bridge/framework/server.lua`.
 
 > Made on **lb-phone**. The other phones are done from their official custom app docs and templates. If something doesn't work on your phone, open an issue.
 
@@ -43,13 +53,15 @@ Things lation_banking doesn't export (taking a loan, setting a PIN, declining bi
 - One of the supported phones
 - [lation_banking](https://lationscripts.com) 1.2+
 - [lation_ui](https://lationscripts.com) - optional, without it `Config.FallbackTheme` is used
-- ESX (es_extended), [ox_lib](https://github.com/overextended/ox_lib), [oxmysql](https://github.com/overextended/oxmysql)
+- ESX, QBCore or Qbox
+- [ox_lib](https://github.com/overextended/ox_lib), [oxmysql](https://github.com/overextended/oxmysql)
 
 ## Installation
 
 1. Download `codefrog_bankapp.zip` from [Releases](../../releases) and put the `codefrog_bankapp` folder in your resources. Don't rename the folder.
 2. Start it after your phone and the bank:
    ```cfg
+   # after your framework (es_extended / qb-core / qbx_core) and ox_lib, oxmysql
    ensure lb-phone        # or sd-phone / 17mov_Phone / yseries
    ensure lation_banking
    ensure codefrog_bankapp
@@ -64,6 +76,7 @@ Everything is in [`config.lua`](config.lua):
 | Option | Default | |
 |---|---|---|
 | `Config.Locale` | `'en'` | `'en'` / `'pl'` |
+| `Config.Framework` | `'auto'` | `'auto'`, `'esx'`, `'qb'`, `'qbox'` |
 | `Config.Phone` | `'auto'` | `'auto'`, `'lb-phone'`, `'sd-phone'`, `'17mov_Phone'`, `'yseries'` |
 | `Config.App` | | app id, name, developer, preinstalled or from the app store |
 | `Config.FollowPhoneMode` | `true` | use the phone's light / dark mode |

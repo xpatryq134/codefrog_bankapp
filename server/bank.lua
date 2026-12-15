@@ -1,8 +1,6 @@
 -- lation_banking through its public exports only (https://lationscripts.com/docs/banking/developers).
 -- Every call goes through pcall; nothing here reads or writes the bank's tables.
 
-ESX = exports.es_extended:getSharedObject()
-
 Bank = {}
 local RES = 'lation_banking'
 
@@ -108,22 +106,16 @@ function Bank.Money(n)
 end
 
 -- ------------------------------------------------------------------ people
-function NameOf(x)
-    local first, last = x.get and x.get('firstName') or nil, x.get and x.get('lastName') or nil
-    local name = ('%s %s'):format(first or '', last or ''):match('^%s*(.-)%s*$')
-    if name ~= '' then return name end
-    return x.getName and x.getName() or L('unknown_person')
+--- p = player from Fw.Player / Fw.ByIdentifier
+function NameOf(p)
+    return p and p.name and p.name ~= '' and p.name or L('unknown_person')
 end
 
 --- name of a character, online or not
 function NameByIdentifier(identifier)
-    local x = ESX.GetPlayerFromIdentifier(identifier)
-    if x then return NameOf(x), x.source end
-    local ok, row = pcall(function()
-        return MySQL.single.await('SELECT firstname, lastname FROM users WHERE identifier = ? LIMIT 1', { identifier })
-    end)
-    if not ok or not row then return nil end
-    local name = ('%s %s'):format(row.firstname or '', row.lastname or ''):match('^%s*(.-)%s*$')
+    local p = Fw.ByIdentifier(identifier)
+    if p then return NameOf(p), p.source end
+    local name = Fw.OfflineName(identifier)
     return name ~= '' and name or nil
 end
 
@@ -171,7 +163,7 @@ local societies, societiesAt = {}, 0
 local function societyByNumber(number_)
     if os.time() - societiesAt > 300 then
         societies, societiesAt = {}, os.time()
-        for name in pairs(ESX.GetJobs() or {}) do
+        for _, name in ipairs(Fw.GroupNames()) do
             local account = call('GetAccount', name)
             if type(account) == 'table' and account.number then societies[plain(account.number)] = name end
         end
@@ -213,14 +205,14 @@ function Bank.Resolve(src, identifier, target)
         if #value < 3 or #value > 20 then return nil, 'recipient_unknown' end
         local phone = Phone()
         local other = phone and phone.sourceOf(value)
-        local x = other and ESX.GetPlayerFromId(other)
-        if not x then return nil, 'phone_offline' end
-        return person(x.identifier)
+        local p = other and Fw.Player(other)
+        if not p then return nil, 'phone_offline' end
+        return person(p.identifier)
     elseif target.kind == 'player' then
         local other = tonumber(value)
-        local x = other and ESX.GetPlayerFromId(other)
-        if not x or not Bank.Near(src, other, 5.0) then return nil, 'too_far' end
-        return person(x.identifier)
+        local p = other and Fw.Player(other)
+        if not p or not Bank.Near(src, other, 5.0) then return nil, 'too_far' end
+        return person(p.identifier)
     end
     return nil, 'recipient_unknown'
 end
