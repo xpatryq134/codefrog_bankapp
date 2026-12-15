@@ -17,6 +17,8 @@ The look follows your **lation_ui** theme live and the phone's light / dark mode
 
 The phone is detected automatically (`Config.Phone = 'auto'`). You can also set it by resource name.
 
+**Tablets:** on sd-phone the app also shows up on **sd-tablet** (it uses the apps from sd-phone). On wide screens the app keeps its phone layout, centred.
+
 ## Supported frameworks
 
 | Framework | Resource | Account id |

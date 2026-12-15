@@ -25,6 +25,13 @@ input[type=date]::-webkit-calendar-picker-indicator { opacity: .6; }
 /* ---------------------------------------------------------------- frame */
 #app { position: absolute; inset: 0; display: flex; flex-direction: column; }
 #view, #sheets, #toasts { display: contents; }
+
+/* tablets and other wide screens (sd-tablet etc.): same layout as on the phone, centred.
+   Font size from the height only, otherwise the extra width makes everything huge. */
+@media (min-aspect-ratio: 2/3) {
+    html { font-size: 1.78vh !important; }
+    #app { width: min(100%, 30rem); margin: 0 auto; border-inline: var(--border) solid rgb(var(--line)); }
+}
 header { display: flex; align-items: center; gap: .5rem; min-height: 6.9rem; padding: 3.9rem 1.15rem .6rem; }
 header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; color: rgb(var(--content-heading)); }
 header .sub { font-size: .8rem; color: rgb(var(--content-muted)); }
