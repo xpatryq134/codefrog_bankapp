@@ -1,0 +1,5 @@
+# local copies made before edits on the server
+_backup/
+*.bak
+.DS_Store
+Thumbs.db
