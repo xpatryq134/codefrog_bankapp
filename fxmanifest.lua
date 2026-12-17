@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'codefrog_bankapp'
 author 'xpatryq134'
-version '1.2.1'
+version '1.2.2'
 description 'Phone bank app for lation_banking (lb-phone, sd-phone, 17mov_Phone, yseries), themed by lation_ui'
 
 -- don't add the framework/phone/lation_banking/lation_ui here, restarting them would stop this resource

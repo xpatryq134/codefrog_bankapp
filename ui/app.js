@@ -972,6 +972,12 @@ Locale.ready.then(() => {
         loadHome();
     }
     window.addEventListener('message', (e) => { if (window.Phone.isReadyMessage(e.data)) start(); });
+    window.Phone.onBack((dry) => {
+        const can = S.sheet ? 'sheet' : S.stack.length > 1 ? 'back' : cur().name !== 'home' ? 'home' : null;
+        if (!dry && can) can === 'sheet' ? closeSheet() : can === 'back' ? back() : tab('home');
+        return !!can;
+    });
+
     window.Phone.onMessage(['theme', 'changed'], (action, data) => {
         if (!started) return;
         if (action === 'theme') window.Theme.set(data);

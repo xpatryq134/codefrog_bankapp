@@ -59,7 +59,17 @@
     document.addEventListener('focusin', (e) => { if (ys && typingField(e.target)) nui(resource(), 'keepInput', { on: false }).catch(() => {}); });
     document.addEventListener('focusout', (e) => { if (ys && typingField(e.target)) nui(resource(), 'keepInput', { on: true }).catch(() => {}); });
 
+    // 17mov home bar calls these on the app window: any route but '/' gets a Navigate (= one step back) instead of closing the app
+    let backFn = null;
+    window.__dispatchAction = (action) => {
+        if (action === 'GetCurrentRoute') return backFn && backFn(true) ? '/app/back' : '/';
+        if (action === 'Navigate') { if (backFn) backFn(false); return true; }
+        return null;
+    };
+
     window.Phone = {
+        // fn(dry): returns true if the app has somewhere to go back to, steps back when dry is false
+        onBack: (fn) => { backFn = fn; },
         ready: () => injected() || direct(),
         post: (name, data) => (injected() ? window.fetchNui(name, data) : nui(resource(), name, data)),
 
